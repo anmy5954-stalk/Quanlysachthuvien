@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Test {
+public class main {
     private ArrayList<Sach> dsSach = new ArrayList<>();
 
     public void nhapDanhSach() {
@@ -74,13 +74,62 @@ public class Test {
             }
         }
     }
-
     public static void main(String[] args) {
-        Test ql = new Test();
-        ql.nhapDanhSach();
-        ql.xuatDanhSach();
-        ql.tinhTongThanhTien();
-        ql.tinhTBCDonGiaSTK();
-        ql.xuatSGKTheoNXB();
+            Scanner sc = new Scanner(System.in);
+            Test qlCu = new Test();
+            DSSach dsMoi = new DSSach();
+            int chon;
+
+            do {
+                System.out.println("-BAI THUC HANH TUAN 9");
+                System.out.println("1. Nhập danh sách sách");
+                System.out.println("2. Xuất danh sách sách");
+                System.out.println("3. Tính tổng thành tiền từng loại");
+                System.out.println("4. Tính trung bình cộng đơn giá Sách tham khảo");
+                System.out.println("5. Xuất Sách giáo khoa theo nhà xuất bản");
+                System.out.println("BAI THUC HANH TUAN 10");
+                System.out.println("6. Thêm mới sách");
+                System.out.println("7. Xóa sách");
+                System.out.println("8. Cập nhật sách");
+                System.out.println("9. Thống kê theo loại sách");
+                System.out.println("0. Thoát");
+                System.out.print("Chọn chức năng: ");
+                chon = sc.nextInt();
+
+                switch (chon) {
+                    case 1:
+                        qlCu.nhapDanhSach();
+                        break;
+                    case 2:
+                        qlCu.xuatDanhSach();
+                        break;
+                    case 3:
+                        qlCu.tinhTongThanhTien();
+                        break;
+                    case 4:
+                        qlCu.tinhTBCDonGiaSTK();
+                        break;
+                    case 5:
+                        qlCu.xuatSGKTheoNXB();
+                        break;
+                    case 6:
+                        dsMoi.themMoi();
+                        break;
+                    case 7:
+                        dsMoi.xoaSach();
+                        break;
+                    case 8:
+                        dsMoi.capNhatSach();
+                        break;
+                    case 9:
+                        dsMoi.thongKeTheoLoai();
+                        break;
+                    case 0:
+                        System.out.println("Đã thoát chương trình.");
+                        break;
+                    default:
+                        System.out.println("Lựa chọn không hợp lệ!");
+                }
+            } while (chon != 0);
+        }
     }
-}
