@@ -28,18 +28,22 @@ public class SachGiaoKhoa extends Sach {
         tinhTrang = sc.nextLine();
     }
 
+
+    @Override
+    public double tinhThanhTien() {
+        if (tinhTrang.equalsIgnoreCase("moi")) {
+            thanhTien=(getSoLuong() * getDonGia());
+        } else {
+            thanhTien=(getSoLuong() * getDonGia() * 0.5);
+        }
+        return thanhTien;
+    }
+      }
+      
     @Override
     public void xuat() {
         super.xuat();
         System.out.println(", Tình trạng: " + tinhTrang + ", Thành tiền: " + tinhThanhTien());
     }
-
-    @Override
-    public double tinhThanhTien() {
-        if (tinhTrang.equalsIgnoreCase("moi")) {
-            return getSoLuong() * getDonGia();
-        } else {
-            return getSoLuong() * getDonGia() * 0.5;
-        }
     }
 }
