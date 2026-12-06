@@ -1,11 +1,12 @@
 import java.util.Scanner;
 
-public class Sach {
+public abstract class Sach implements IThanhTien {
     private String maSach;
     private String ngayNhap;
     private double donGia;
     private int soLuong;
     private String nhaXuatBan;
+    protected double thanhTien;
 
     public Sach() {
     }
@@ -57,20 +58,24 @@ public class Sach {
     public void setNhaXuatBan(String nhaXuatBan) {
         this.nhaXuatBan = nhaXuatBan;
     }
+    public double getThanhTien() {
+        return thanhTien;
+    }
 
     public void nhap() {
         Scanner sc = new Scanner(System.in);
         System.out.print("Nhập mã sách: ");
         maSach = sc.nextLine();
-        System.out.print("Nhập ngày nhập: ");
+        System.out.print("Nhập ngày nhập : ");
         ngayNhap = sc.nextLine();
-        System.out.print("Nhập đơn giá: ");
-        donGia = sc.nextDouble();
         System.out.print("Nhập số lượng: ");
         soLuong = sc.nextInt();
-        sc.nextLine(); 
+        System.out.print("Nhập đơn giá: ");
+        donGia = sc.nextDouble();
+        sc.nextLine();
         System.out.print("Nhập nhà xuất bản: ");
         nhaXuatBan = sc.nextLine();
+        
     }
 
     public void xuat() {
@@ -79,7 +84,6 @@ public class Sach {
                          ", NXB: " + nhaXuatBan);
     }
 
-    public double tinhThanhTien() {
-        return 0;
-    }
+    @Override 
+    public abstract double tinhThanhTien();
 }
