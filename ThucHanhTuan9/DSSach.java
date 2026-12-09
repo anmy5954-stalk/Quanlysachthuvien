@@ -94,4 +94,8 @@ public class DSSach {
         System.out.println("   - Tổng số lượng cuốn: " + tongSoLuongSTK);
         System.out.println("   - Tổng thành tiền: " + tongTienSTK);
     }
+    // Tính tổng tiền sách
+    public ArrayList<Sach> getDs() {
+        return ds;
+    }
 }
