@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class main {
+public class Test {
     private ArrayList<Sach> dsSach = new ArrayList<>();
 
     public void nhapDanhSach() {
@@ -92,6 +92,7 @@ public class main {
                 System.out.println("7. Xóa sách");
                 System.out.println("8. Cập nhật sách");
                 System.out.println("9. Thống kê theo loại sách");
+                System.out.println("10. Tính tổng thành tiền của từng loại sách và tất cả các loại sách");
                 System.out.println("0. Thoát");
                 System.out.print("Chọn chức năng: ");
                 chon = sc.nextInt();
@@ -124,6 +125,10 @@ public class main {
                     case 9:
                         dsMoi.thongKeTheoLoai();
                         break;
+                        case 10:
+                        TinhTongTienSach TinhTien = new TinhTongTienSach(dsMoi.getDs());
+                        TinhTien.xuatTongTien();
+                        break;
                     case 0:
                         System.out.println("Đã thoát chương trình.");
                         break;
@@ -132,4 +137,9 @@ public class main {
                 }
             } while (chon != 0);
         }
+
+        public ArrayList<Sach> getDsSach() {
+            return dsSach;
+        }
+        
     }
