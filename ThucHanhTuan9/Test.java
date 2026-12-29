@@ -1,145 +1,132 @@
-import java.util.ArrayList;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class Test {
-    private ArrayList<Sach> dsSach = new ArrayList<>();
-
-    public void nhapDanhSach() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Nhập số lượng sách: ");
-        int n = sc.nextInt();
-
-        for (int i = 0; i < n; i++) {
-            System.out.println("\nNhập sách thứ " + (i + 1) + ":");
-            System.out.print("Chọn loại (1: Sách giáo khoa, 2: Sách tham khảo): ");
-            int chon = sc.nextInt();
-
-            Sach s;
-            if (chon == 1) {
-                s = new SachGiaoKhoa();
-            } else {
-                s = new SachThamKhao();
-            }
-            s.nhap();
-            dsSach.add(s);
-        }
-    }
-
-    public void xuatDanhSach() {
-        System.out.println("\nDANH SÁCH SÁCH");
-        for (Sach s : dsSach) {
-            s.xuat();
-        }
-    }
-
-    public void tinhTongThanhTien() {
-        double tongSGK = 0;
-        double tongSTK = 0;
-        for (Sach s : dsSach) {
-            if (s instanceof SachGiaoKhoa) {
-                tongSGK += s.tinhThanhTien();
-            } else if (s instanceof SachThamKhao) {
-                tongSTK += s.tinhThanhTien();
-            }
-        }
-        System.out.println("\nTổng thành tiền Sách giáo khoa: " + tongSGK);
-        System.out.println("Tổng thành tiền Sách tham khảo: " + tongSTK);
-    }
-
-    public void tinhTBCDonGiaSTK() {
-        double tongDonGia = 0;
-        int dem = 0;
-        for (Sach s : dsSach) {
-            if (s instanceof SachThamKhao) {
-                tongDonGia += s.getDonGia();
-                dem++;
-            }
-        }
-        if (dem > 0) {
-            System.out.println("Trung bình cộng đơn giá Sách tham khảo: " + (tongDonGia / dem));
-        } else {
-            System.out.println("Không có sách tham khảo!");
-        }
-    }
-
-    public void xuatSGKTheoNXB() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("\nNhập nhà xuất bản cần tìm: ");
-        String nxb = sc.nextLine();
-
-        System.out.println(" Sách giáo khoa của NXB " + nxb );
-        for (Sach s : dsSach) {
-            if (s instanceof SachGiaoKhoa && s.getNhaXuatBan().equalsIgnoreCase(nxb)) {
-                s.xuat();
-            }
-        }
-    }
     public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            Test qlCu = new Test();
-            DSSach dsMoi = new DSSach();
-            int chon;
+        try {
+            System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8.name()));
+        } catch (Exception e) {
+        }
 
-            do {
-                System.out.println("-BAI THUC HANH TUAN 9");
-                System.out.println("1. Nhập danh sách sách");
-                System.out.println("2. Xuất danh sách sách");
-                System.out.println("3. Tính tổng thành tiền từng loại");
-                System.out.println("4. Tính trung bình cộng đơn giá Sách tham khảo");
-                System.out.println("5. Xuất Sách giáo khoa theo nhà xuất bản");
-                System.out.println("BAI THUC HANH TUAN 10");
-                System.out.println("6. Thêm mới sách");
-                System.out.println("7. Xóa sách");
-                System.out.println("8. Cập nhật sách");
-                System.out.println("9. Thống kê theo loại sách");
-                System.out.println("10. Tính tổng thành tiền của từng loại sách và tất cả các loại sách");
-                System.out.println("0. Thoát");
-                System.out.print("Chọn chức năng: ");
-                chon = sc.nextInt();
+        Scanner sc = new Scanner(System.in);
+        DSSach dsSach = new DSSach();
+        String tenFile = "SACH.TXT";
+        int chon = -1;
 
+        do {
+            System.out.println("\n========== QUẢN LÝ THƯ VIỆN SÁCH ==========");
+            System.out.println("1. Thêm sách giáo khoa");
+            System.out.println("2. Thêm sách tham khảo");
+            System.out.println("3. Thêm sách bằng đối tượng tạo sẵn");
+            System.out.println("4. Xuất toàn bộ danh sách sách");
+            System.out.println("5. Tìm kiếm sách theo mã");
+            System.out.println("6. Xóa sách theo mã");
+            System.out.println("7. Cập nhật thông tin sách theo mã");
+            System.out.println("8. Thống kê theo loại & Tổng tiền tất cả sách");
+            System.out.println("9. Tính trung bình cộng đơn giá Sách tham khảo");
+            System.out.println("10. Xuất Sách giáo khoa theo nhà xuất bản X");
+            System.out.println("11. Ghi danh sách sách ra file SACH.TXT");
+            System.out.println("12. Đọc danh sách sách từ file SACH.TXT");
+            System.out.println("0. Thoát chương trình");
+            System.out.print("Mời bạn chọn chức năng (0-12): ");
+
+            try {
+                chon = Integer.parseInt(sc.nextLine());
                 switch (chon) {
-                    case 1:
-                        qlCu.nhapDanhSach();
+                    // Tuần 11 - Yêu cầu 2
+                    case 1: {
+                        System.out.println("--- Thêm Sách Giáo Khoa ---");
+                        System.out.print("  Mã sách: "); String ma = sc.nextLine();
+                        System.out.print("  Ngày nhập (dd/MM/yyyy): "); String ngay = sc.nextLine();
+                        System.out.print("  Năm xuất bản: "); int nam = Integer.parseInt(sc.nextLine());
+                        System.out.print("  Số lượng: "); int sl = Integer.parseInt(sc.nextLine());
+                        System.out.print("  Đơn giá: "); double dg = Double.parseDouble(sc.nextLine());
+                        System.out.print("  Nhà xuất bản: "); String nxb = sc.nextLine();
+                        System.out.print("  Tình trạng (moi/cu): "); String tt = sc.nextLine();
+                        dsSach.themSach(ma, ngay, dg, sl, nxb, nam, tt);
+                        System.out.println(">> Đã thêm Sách giáo khoa thành công!");
                         break;
-                    case 2:
-                        qlCu.xuatDanhSach();
+                    }
+                    // Tuần 11 - Yêu cầu 2
+                    case 2: {
+                        System.out.println("--- Thêm Sách Tham Khảo ---");
+                        System.out.print("  Mã sách: "); String ma = sc.nextLine();
+                        System.out.print("  Ngày nhập (dd/MM/yyyy): "); String ngay = sc.nextLine();
+                        System.out.print("  Năm xuất bản: "); int nam = Integer.parseInt(sc.nextLine());
+                        System.out.print("  Số lượng: "); int sl = Integer.parseInt(sc.nextLine());
+                        System.out.print("  Đơn giá: "); double dg = Double.parseDouble(sc.nextLine());
+                        System.out.print("  Nhà xuất bản: "); String nxb = sc.nextLine();
+                        System.out.print("  Thuế: "); double thue = Double.parseDouble(sc.nextLine());
+                        dsSach.themSach(ma, ngay, dg, sl, nxb, nam, thue);
+                        System.out.println(">> Đã thêm Sách tham khảo thành công!");
                         break;
-                    case 3:
-                        qlCu.tinhTongThanhTien();
+                    }
+                    // Tuần 9, Tuần 11 - Yêu cầu 2
+                    case 3: {
+                        System.out.print("Chọn loại sách (1: Giáo khoa, 2: Tham khảo): ");
+                        int loai = Integer.parseInt(sc.nextLine());
+                        Sach s = (loai == 1) ? new SachGiaoKhoa() : new SachThamKhao();
+                        s.nhap(sc);
+                        dsSach.themSach(s);
+                        System.out.println(">> Đã thêm sách thành công!");
                         break;
+                    }
+                    // Tuần 9
                     case 4:
-                        qlCu.tinhTBCDonGiaSTK();
+                        dsSach.xuatDanhSach();
                         break;
-                    case 5:
-                        qlCu.xuatSGKTheoNXB();
+                    // Tuần 10
+                    case 5: {
+                        System.out.print("Nhập mã sách cần tìm: ");
+                        Sach tim = dsSach.timTheoMa(sc.nextLine());
+                        if (tim != null) {
+                            tim.xuat();
+                        } else {
+                            System.out.println(">> Không tìm thấy sách!");
+                        }
                         break;
+                    }
+                    // Tuần 10
                     case 6:
-                        dsMoi.themMoi();
+                        System.out.print("Nhập mã sách cần xóa: ");
+                        dsSach.xoaSach(sc.nextLine());
                         break;
+                    // Tuần 10
                     case 7:
-                        dsMoi.xoaSach();
+                        System.out.print("Nhập mã sách cần cập nhật: ");
+                        dsSach.capNhatSach(sc.nextLine(), sc);
                         break;
+                    // Tuần 9, Tuần 10, Tuần 11 - Yêu cầu 3
                     case 8:
-                        dsMoi.capNhatSach();
+                        dsSach.thongKeVaTongTien();
                         break;
+                    // Tuần 9
                     case 9:
-                        dsMoi.thongKeTheoLoai();
+                        dsSach.tinhTBCDonGiaSTK();
                         break;
-                        case 10:
-                        TinhTongTienSach TinhTien = new TinhTongTienSach(dsMoi.getDs());
-                        TinhTien.xuatTongTien();
+                    // Tuần 9
+                    case 10:
+                        System.out.print("Nhập tên Nhà xuất bản cần tìm: ");
+                        dsSach.xuatSGKTheoNXB(sc.nextLine());
+                        break;
+                    case 11:
+                        dsSach.ghiFile(tenFile);
+                        break;
+                    case 12:
+                        dsSach.docFile(tenFile);
                         break;
                     case 0:
-                        System.out.println("Đã thoát chương trình.");
+                        System.out.println("Đã thoát chương trình. Tạm biệt!");
                         break;
                     default:
-                        System.out.println("Lựa chọn không hợp lệ!");
+                        System.out.println(">> Lựa chọn không hợp lệ!");
                 }
-            } while (chon != 0);
-        }
-
-        public ArrayList<Sach> getDsSach() {
-            return dsSach;
-        }
-        
+            } catch (NumberFormatException e) {
+                System.out.println(">> Lỗi: Vui lòng nhập đúng định dạng số!");
+            } catch (IllegalArgumentException e) {
+                System.out.println(">> Lỗi dữ liệu: " + e.getMessage());
+            }
+        } while (chon != 0);
     }
+}

@@ -142,4 +142,7 @@ public abstract class Sach implements IThanhTien {
 
     public abstract String toFileString();
 
-    
+    // Tuần 10, Tuần 11
+    @Override
+    public abstract double tinhThanhTien();
+}

@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+// Tuần 9, Tuần 10
 public class SachGiaoKhoa extends Sach {
     private String tinhTrang;
 
@@ -7,9 +8,10 @@ public class SachGiaoKhoa extends Sach {
         super();
     }
 
-    public SachGiaoKhoa(String maSach, String ngayNhap, double donGia, int soLuong, String nhaXuatBan, String tinhTrang) {
-        super(maSach, ngayNhap, donGia, soLuong, nhaXuatBan);
-        this.tinhTrang = tinhTrang;
+    public SachGiaoKhoa(String maSach, String ngayNhap, double donGia, int soLuong,
+                        String nhaXuatBan, int namXuatBan, String tinhTrang) {
+        super(maSach, ngayNhap, donGia, soLuong, nhaXuatBan, namXuatBan);
+        setTinhTrang(tinhTrang);
     }
 
     public String getTinhTrang() {
@@ -17,33 +19,46 @@ public class SachGiaoKhoa extends Sach {
     }
 
     public void setTinhTrang(String tinhTrang) {
-        this.tinhTrang = tinhTrang;
+        if (!tinhTrang.equalsIgnoreCase("moi") && !tinhTrang.equalsIgnoreCase("cu")) {
+            throw new IllegalArgumentException("Tình trạng chỉ được nhập 'moi' hoặc 'cu'!");
+        }
+        this.tinhTrang = tinhTrang.toLowerCase();
     }
 
     @Override
-    public void nhap() {
-        super.nhap();
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Nhập tình trạng (moi/cu): ");
-        tinhTrang = sc.nextLine();
+    public void nhap(Scanner sc) {
+        super.nhap(sc);
+        while (true) {
+            try {
+                System.out.print("  Nhập tình trạng (moi/cu): ");
+                setTinhTrang(sc.nextLine());
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println("  >> Lỗi: " + e.getMessage());
+            }
+        }
     }
 
-
+    // Tuần 9, Tuần 11
     @Override
     public double tinhThanhTien() {
         if (tinhTrang.equalsIgnoreCase("moi")) {
-            thanhTien=(getSoLuong() * getDonGia());
+            thanhTien = getSoLuong() * getDonGia();
         } else {
-            thanhTien=(getSoLuong() * getDonGia() * 0.5);
+            thanhTien = getSoLuong() * getDonGia() * 0.5;
         }
         return thanhTien;
     }
-      }
-      
+
     @Override
-    public void xuat() {
-        super.xuat();
-        System.out.println(", Tình trạng: " + tinhTrang + ", Thành tiền: " + tinhThanhTien());
+    public String toString() {
+        return String.format("[SGK] %s | Tình trạng: %-3s | Thành tiền: %.2f",
+                super.toString(), tinhTrang, tinhThanhTien());
     }
+
+    @Override
+    public String toFileString() {
+        return "SGK;" + getMaSach() + ";" + getNgayNhap() + ";" + getDonGia() + ";"
+                + getSoLuong() + ";" + getNhaXuatBan() + ";" + getNamXuatBan() + ";" + tinhTrang;
     }
 }
